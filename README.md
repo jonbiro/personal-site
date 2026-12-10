@@ -1,3 +1,5 @@
+> **Retired.** yonibiro.com now permanently redirects to [jonathanbiro.com](https://jonathanbiro.com/) (see `netlify.toml`). The Gatsby source below is kept for history and is no longer built.
+
 # Jonathan Biro Portfolio
 
 ## Built with 🛠
