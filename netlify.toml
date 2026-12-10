@@ -1,0 +1,12 @@
+# yonibiro.com is retired. Everything here now points to jonathanbiro.com.
+# The old Gatsby source stays in the repo for history; Netlify no longer builds it.
+
+[build]
+  command = "echo 'yonibiro.com redirects to jonathanbiro.com; nothing to build'"
+  publish = "redirect"
+
+[[redirects]]
+  from = "/*"
+  to = "https://jonathanbiro.com/"
+  status = 301
+  force = true
