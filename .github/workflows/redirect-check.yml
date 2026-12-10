@@ -1,0 +1,33 @@
+name: Redirect check
+
+# yonibiro.com is retired and only serves a 301 to jonathanbiro.com.
+# The Gatsby source is no longer built, so CI checks the redirect instead.
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+
+jobs:
+  redirect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: netlify.toml forces a 301 to jonathanbiro.com
+        run: |
+          python - <<'PY'
+          import tomllib, pathlib
+          cfg = tomllib.loads(pathlib.Path("netlify.toml").read_text())
+          publish = cfg["build"]["publish"]
+          assert pathlib.Path(publish, "index.html").is_file(), f"{publish}/index.html is missing"
+          rules = [r for r in cfg.get("redirects", []) if r.get("from") == "/*"]
+          assert rules, "no catch-all redirect"
+          r = rules[0]
+          assert r["to"] == "https://jonathanbiro.com/", r
+          assert r["status"] == 301 and r.get("force") is True, r
+          print("ok:", r)
+          PY
