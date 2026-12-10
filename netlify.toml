@@ -5,6 +5,25 @@
   command = "echo 'yonibiro.com redirects to jonathanbiro.com; nothing to build'"
   publish = "redirect"
 
+# One hop for the www and http variants too, instead of www -> apex -> jonathanbiro.com.
+[[redirects]]
+  from = "https://www.yonibiro.com/*"
+  to = "https://jonathanbiro.com/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "http://www.yonibiro.com/*"
+  to = "https://jonathanbiro.com/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "http://yonibiro.com/*"
+  to = "https://jonathanbiro.com/"
+  status = 301
+  force = true
+
 [[redirects]]
   from = "/*"
   to = "https://jonathanbiro.com/"
